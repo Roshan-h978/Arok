@@ -10,6 +10,7 @@ using System.Web.Hosting;
 /// not exist yet, by running App_Data\ArokDB_Setup.sql against SQL Server
 /// Express LocalDB. After that the site connects with the AttachDbFilename
 /// connection string stored in Web.config, so graders need zero setup.
+/// It also creates the store administrator from Web.config if there is none.
 /// </summary>
 public static class DbInitializer
 {
@@ -23,39 +24,35 @@ public static class DbInitializer
         {
             if (_ready) return;
 
-            string auto = ConfigurationManager.AppSettings["AutoCreateDatabase"];
-            if (!string.Equals(auto, "true", StringComparison.OrdinalIgnoreCase))
-            {
-                _ready = true;
-                return;
-            }
-
-            SqlConnectionStringBuilder builder = new SqlConnectionStringBuilder(Db.ConnectionString);
-            string attach = builder.AttachDBFilename;
-            if (string.IsNullOrEmpty(attach))
-            {
-                _ready = true; // a normal server database is being used
-                return;
-            }
-
-            string dataDir = HostingEnvironment.MapPath("~/App_Data");
-            string fileName = attach.Replace("|DataDirectory|", string.Empty).TrimStart('\\', '/');
-            string mdfPath = Path.IsPathRooted(fileName) ? fileName : Path.Combine(dataDir, fileName);
-
-            if (!File.Exists(mdfPath))
-            {
-                try
-                {
-                    CreateDatabase(builder, mdfPath, Path.Combine(dataDir, "ArokDB_Setup.sql"));
-                }
-                catch (Exception ex)
-                {
-                    throw new InvalidOperationException(
-                        "The Arok database could not be created in App_Data. Please make sure SQL Server Express LocalDB " +
-                        "is installed (it comes with Visual Studio) and see ReadMe.html for manual setup. Details: " + ex.Message, ex);
-                }
-            }
+            CreateDatabaseIfMissing();
+            UserRepository.EnsureAdmin();
             _ready = true;
+        }
+    }
+
+    private static void CreateDatabaseIfMissing()
+    {
+        string auto = ConfigurationManager.AppSettings["AutoCreateDatabase"];
+        if (!string.Equals(auto, "true", StringComparison.OrdinalIgnoreCase)) return;
+
+        SqlConnectionStringBuilder builder = new SqlConnectionStringBuilder(Db.ConnectionString);
+        string attach = builder.AttachDBFilename;
+        if (string.IsNullOrEmpty(attach)) return; // a normal server database is being used
+
+        string dataDir = HostingEnvironment.MapPath("~/App_Data");
+        string fileName = attach.Replace("|DataDirectory|", string.Empty).TrimStart('\\', '/');
+        string mdfPath = Path.IsPathRooted(fileName) ? fileName : Path.Combine(dataDir, fileName);
+        if (File.Exists(mdfPath)) return;
+
+        try
+        {
+            CreateDatabase(builder, mdfPath, Path.Combine(dataDir, "ArokDB_Setup.sql"));
+        }
+        catch (Exception ex)
+        {
+            throw new InvalidOperationException(
+                "The Arok database could not be created in App_Data. Please make sure SQL Server Express LocalDB " +
+                "is installed (it comes with Visual Studio) and see ReadMe.html for manual setup. Details: " + ex.Message, ex);
         }
     }
 

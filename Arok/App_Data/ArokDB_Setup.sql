@@ -134,8 +134,9 @@ GO
 
 /* ------------------------------------------------------------------
    Starting data: the shop catalogue only. There are no built-in user
-   accounts - the first person to register becomes the administrator
-   (see UserRepository.Register), everyone after that is a member.
+   accounts - the administrator is created on startup from AdminEmail /
+   AdminPassword in Web.config (see UserRepository.EnsureAdmin), and
+   everyone who registers on the website is a member.
    ------------------------------------------------------------------ */
 
 INSERT INTO Categories (CategoryName, Description) VALUES
