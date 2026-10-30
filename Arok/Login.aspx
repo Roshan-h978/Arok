@@ -42,7 +42,7 @@
         </div>
 
         <div class="demo-box">
-            <strong>Test accounts (see ReadMe.html)</strong><br />
+            <strong>Test accounts</strong><br />
             Admin: <code>admin@arok.com</code> / <code>Admin@123</code><br />
             Member: <code>member@arok.com</code> / <code>Member@123</code>
         </div>

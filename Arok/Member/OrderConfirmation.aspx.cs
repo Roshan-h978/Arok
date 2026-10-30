@@ -22,6 +22,11 @@ public partial class Member_OrderConfirmation : Page
         litOrderId.Text = orderId.ToString();
         litTotal.Text = Ui.Money(total);
         litPayment.Text = Ui.Encode(order["PaymentMethod"]);
+        if (IsCashOnDelivery(order))
+        {
+            litHeading.Text = "Order placed";
+            litAmountLabel.Text = "Pay on delivery";
+        }
         litAddress.Text = Ui.Encode(order["RecipientName"]) + "<br/>" + Ui.Encode(order["ShippingAddress"]);
         litPoints.Text = OrderRepository.PointsFor(total).ToString();
         lnkTrack.NavigateUrl = "~/Member/TrackOrder.aspx?id=" + orderId;
@@ -31,5 +36,10 @@ public partial class Member_OrderConfirmation : Page
             litMail.Text = "A confirmation e-mail has been sent to <strong>" + Ui.Encode(order["Email"]) + "</strong>.";
         else
             litMail.Text = "Your order is confirmed. (The confirmation e-mail could not be sent right now.)";
+    }
+
+    private static bool IsCashOnDelivery(DataRow order)
+    {
+        return Convert.ToString(order["PaymentMethod"]).IndexOf("Cash", StringComparison.OrdinalIgnoreCase) >= 0;
     }
 }

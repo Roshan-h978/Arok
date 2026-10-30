@@ -4,11 +4,14 @@
 <head runat="server">
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#16181d" />
+    <meta name="theme-color" content="#f4f1ec" />
     <meta name="description" content="Arok Shoe Store - shop sneakers, sports shoes, formal shoes, boots, kids shoes and sandals online." />
     <title>Arok Shoe Store</title>
     <link rel="icon" type="image/svg+xml" href="~/images/favicon.svg" runat="server" />
-    <link rel="stylesheet" href="~/Content/site.css" runat="server" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Instrument+Serif:ital@1&amp;display=swap" />
+    <link rel="stylesheet" href="~/Content/site.css?v=4" runat="server" />
     <asp:ContentPlaceHolder ID="HeadContent" runat="server" />
 </head>
 <body>
@@ -155,7 +158,7 @@
                     <a runat="server" href="~/Products.aspx">Shop</a>
                     <a runat="server" href="~/Member/Orders.aspx">Track order</a>
                     <a runat="server" href="~/Feedback.aspx">Feedback</a>
-                    <a runat="server" href="~/ReadMe.html">ReadMe</a>
+                    <a runat="server" href="~/Register.aspx">Create account</a>
                 </nav>
             </div>
             <p class="copyright">&copy; <%= DateTime.Now.Year %> Arok Shoe Store. All rights reserved.</p>
@@ -183,7 +186,7 @@
     </form>
 
     <audio id="cartSound" preload="none" src="<%= ResolveUrl("~/media/add-to-cart.wav") %>"></audio>
-    <script src="<%= ResolveUrl("~/Scripts/site.js") %>"></script>
+    <script src="<%= ResolveUrl("~/Scripts/site.js?v=3") %>"></script>
     <asp:ContentPlaceHolder ID="ScriptContent" runat="server" />
 </body>
 </html>

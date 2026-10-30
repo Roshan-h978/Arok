@@ -32,9 +32,10 @@ public partial class Member_RateProduct : Page
         if (!IsPostBack)
         {
             // Items are added 5..1 so the CSS (row-reverse) can highlight stars to the left on hover.
+            // The star is written as its code (0x2605) so this file stays plain ASCII for the old C# compiler.
             for (int i = 5; i >= 1; i--)
             {
-                rblStars.Items.Add(new ListItem("★", i.ToString()));
+                rblStars.Items.Add(new ListItem(((char)0x2605).ToString(), i.ToString()));
             }
         }
     }

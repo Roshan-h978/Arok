@@ -141,7 +141,7 @@
         var chartH = h - padB - padT, chartW = w - padL - padR;
 
         ctx.font = "11px Segoe UI, system-ui, sans-serif";
-        ctx.fillStyle = "#646a75"; ctx.strokeStyle = "#ece9e4"; ctx.lineWidth = 1;
+        ctx.fillStyle = "#6f6b66"; ctx.strokeStyle = "rgba(18,18,18,.07)"; ctx.lineWidth = 1;
         for (var g = 0; g <= 4; g++) {
             var gy = padT + chartH - (chartH * g / 4);
             ctx.beginPath(); ctx.moveTo(padL, gy); ctx.lineTo(w - padR, gy); ctx.stroke();
@@ -152,13 +152,13 @@
         values.forEach(function (v, i) {
             var bh = chartH * v / max;
             var x = padL + slot * i + (slot - barW) / 2, y = padT + chartH - bh;
-            ctx.fillStyle = i === values.length - 1 ? "#ff5b2e" : "#16181d";
+            ctx.fillStyle = i === values.length - 1 ? "#b9531f" : "#121212";
             ctx.beginPath();
             if (ctx.roundRect) ctx.roundRect(x, y, barW, bh, [6, 6, 0, 0]); else ctx.rect(x, y, barW, bh);
             ctx.fill();
-            ctx.fillStyle = "#646a75"; ctx.textAlign = "center";
+            ctx.fillStyle = "#6f6b66"; ctx.textAlign = "center";
             ctx.fillText(labels[i], x + barW / 2, h - 9);
-            if (v > 0) { ctx.fillStyle = "#16181d"; ctx.fillText(Math.round(v), x + barW / 2, y - 5); }
+            if (v > 0) { ctx.fillStyle = "#121212"; ctx.fillText(Math.round(v), x + barW / 2, y - 5); }
         });
     }
     if (canvas) { drawChart(); window.addEventListener("resize", drawChart); }

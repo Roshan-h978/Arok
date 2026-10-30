@@ -36,6 +36,7 @@ public static class EmailService
                         Directory.CreateDirectory(folder);
                         client.DeliveryMethod = SmtpDeliveryMethod.SpecifiedPickupDirectory;
                         client.PickupDirectoryLocation = folder;
+                        client.EnableSsl = false; // the Gmail <smtp> settings enable SSL, which pickup delivery rejects
                     }
                     client.Send(mail);
                 }
@@ -56,7 +57,9 @@ public static class EmailService
 
         StringBuilder sb = new StringBuilder();
         sb.Append("<p>Hi " + Enc(order["FullName"]) + ",</p>");
-        sb.Append("<p>Thank you for shopping with Arok. We have received your payment and your order <b>#" + orderId + "</b> is now <b>Pending</b>.</p>");
+        bool cash = Convert.ToString(order["PaymentMethod"]).IndexOf("Cash", StringComparison.OrdinalIgnoreCase) >= 0;
+        sb.Append("<p>Thank you for shopping with Arok. " + (cash ? "Please have the payment ready when your parcel arrives. Your" : "We have received your payment and your") +
+                  " order <b>#" + orderId + "</b> is now <b>Pending</b>.</p>");
         sb.Append(ItemsTable(orderId, order));
         sb.Append("<p><b>Payment method:</b> " + Enc(order["PaymentMethod"]) + "<br/><b>Deliver to:</b> " + Enc(order["RecipientName"]) +
                   ", " + Enc(order["ContactPhone"]) + "<br/>" + Enc(order["ShippingAddress"]) + "</p>");

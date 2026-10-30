@@ -2,19 +2,22 @@
 
 <asp:Content ID="cMain" ContentPlaceHolderID="MainContent" runat="server">
 
-    <!-- Hero: short, muted, looping video (multimedia) with a pause button -->
+    <!-- Hero: full-bleed photo with a frosted-glass message panel -->
     <section class="hero" aria-label="New season">
-        <video class="hero-video" autoplay="autoplay" muted="muted" loop="loop" playsinline="playsinline" preload="metadata"
-               poster="images/hero-poster.jpg" aria-hidden="true">
-            <source src="media/hero.mp4" type="video/mp4" />
-        </video>
+        <img class="hero-media" src="images/hero-poster.jpg" alt="" width="1920" height="1080" fetchpriority="high" />
+        <div class="hero-stats" aria-hidden="true">
+            <span>Free delivery</span>
+            <span>Earn points on every pair</span>
+        </div>
         <div class="hero-content">
             <span class="eyebrow">New season 2026</span>
-            <h1>Step into comfort.</h1>
-            <p>Sneakers, runners, formal shoes and boots &ndash; delivered free to your door.</p>
-            <a runat="server" href="~/Products.aspx" class="btn btn-accent">Shop now</a>
+            <h1>Step into <em>comfort.</em></h1>
+            <p>Sneakers, runners, formal shoes and boots &ndash; crafted for every day and delivered free to your door.</p>
+            <div class="hero-actions">
+                <a runat="server" href="~/Products.aspx" class="btn btn-accent">Shop the collection</a>
+                <a href="Products.aspx?sort=new" class="hero-link">New arrivals &rarr;</a>
+            </div>
         </div>
-        <button type="button" class="hero-toggle" id="heroToggle" aria-label="Pause background video">&#10074;&#10074;</button>
     </section>
 
     <asp:Panel ID="pnlSearch" runat="server" CssClass="search-bar" DefaultButton="btnSearch">
