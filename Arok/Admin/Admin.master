@@ -1,0 +1,23 @@
+<%@ Master Language="C#" MasterPageFile="~/Site.master" AutoEventWireup="true" CodeFile="Admin.master.cs" Inherits="AdminMaster" %>
+
+<asp:Content ID="cHead" ContentPlaceHolderID="HeadContent" runat="server">
+    <asp:ContentPlaceHolder ID="HeadContent" runat="server" />
+</asp:Content>
+
+<asp:Content ID="cMain" ContentPlaceHolderID="MainContent" runat="server">
+    <div class="admin-shell">
+        <nav class="admin-tabs" aria-label="Website management">
+            <a runat="server" id="tDashboard" href="~/Admin/Dashboard.aspx">Dashboard</a>
+            <a runat="server" id="tProducts" href="~/Admin/ManageProducts.aspx">Products</a>
+            <a runat="server" id="tCategories" href="~/Admin/ManageCategories.aspx">Categories</a>
+            <a runat="server" id="tOrders" href="~/Admin/ManageOrders.aspx">Orders</a>
+            <a runat="server" id="tUsers" href="~/Admin/ManageUsers.aspx">Users</a>
+            <a runat="server" id="tFeedback" href="~/Admin/FeedbackRatings.aspx">Feedback</a>
+        </nav>
+        <asp:ContentPlaceHolder ID="AdminContent" runat="server" />
+    </div>
+</asp:Content>
+
+<asp:Content ID="cScript" ContentPlaceHolderID="ScriptContent" runat="server">
+    <asp:ContentPlaceHolder ID="ScriptContent" runat="server" />
+</asp:Content>

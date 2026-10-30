@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<siteMap xmlns="http://schemas.microsoft.com/AspNet/SiteMap-File-1.0">
+  <siteMapNode url="~/Default.aspx" title="Home" description="Arok home page">
+    <siteMapNode url="~/Products.aspx" title="Shop" description="Product catalogue">
+      <siteMapNode url="~/ProductDetails.aspx" title="Product details" description="Shoe details, sizes and reviews" />
+    </siteMapNode>
+    <siteMapNode url="~/Login.aspx" title="Login" description="Member and admin login" />
+    <siteMapNode url="~/Register.aspx" title="Register" description="Create a member account" />
+    <siteMapNode url="~/Feedback.aspx" title="Feedback" description="Send comments and suggestions" />
+    <siteMapNode url="~/Member/Profile.aspx" title="My account" description="Profile, password and loyalty points">
+      <siteMapNode url="~/Member/Cart.aspx" title="Cart" description="Current shopping cart">
+        <siteMapNode url="~/Member/Checkout.aspx" title="Checkout" description="Shipping and payment">
+          <siteMapNode url="~/Member/OrderConfirmation.aspx" title="Order confirmed" description="Payment confirmation" />
+        </siteMapNode>
+      </siteMapNode>
+      <siteMapNode url="~/Member/Orders.aspx" title="My orders" description="Purchase history">
+        <siteMapNode url="~/Member/TrackOrder.aspx" title="Track order" description="Delivery status">
+          <siteMapNode url="~/Member/RateProduct.aspx" title="Rate product" description="Give a rating" />
+        </siteMapNode>
+      </siteMapNode>
+      <siteMapNode url="~/Member/Wishlist.aspx" title="Wishlist" description="Saved shoes" />
+    </siteMapNode>
+    <siteMapNode url="~/Admin/Dashboard.aspx" title="Admin dashboard" description="Sales and stock overview">
+      <siteMapNode url="~/Admin/ManageProducts.aspx" title="Products" description="Manage products" />
+      <siteMapNode url="~/Admin/ManageCategories.aspx" title="Categories" description="Manage categories" />
+      <siteMapNode url="~/Admin/ManageOrders.aspx" title="Orders" description="Manage orders and delivery" />
+      <siteMapNode url="~/Admin/ManageUsers.aspx" title="Users" description="Manage users" />
+      <siteMapNode url="~/Admin/FeedbackRatings.aspx" title="Feedback &amp; ratings" description="Customer feedback" />
+    </siteMapNode>
+  </siteMapNode>
+</siteMap>

@@ -1,0 +1,2 @@
+<%@ Control Language="C#" AutoEventWireup="true" CodeFile="StarRating.ascx.cs" Inherits="Controls_StarRating" %>
+<span class="stars<%= Compact ? " stars-sm" : "" %>" role="img" aria-label="<%= AriaLabel %>"><span class="stars-track">&#9733;&#9733;&#9733;&#9733;&#9733;<span class="stars-fill" style="width:<%= Percent %>%">&#9733;&#9733;&#9733;&#9733;&#9733;</span></span><% if (ShowCount) { %><span class="stars-count"><%= CountText %></span><% } %></span>
