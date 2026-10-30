@@ -34,8 +34,10 @@ public static class UserRepository
     }
 
     /// <summary>
-    /// Creates the administrator from the AdminEmail / AdminPassword / AdminName settings in Web.config
-    /// when the store has no active Admin. An existing account with that e-mail is never taken over.
+    /// Makes the AdminEmail account in Web.config the store administrator. It is created with
+    /// AdminPassword if missing. If someone registered that e-mail as a normal account, it is turned
+    /// into the Admin and its password is reset to AdminPassword, so they cannot keep using it.
+    /// An account that is already the Admin keeps the password it has (it may have been changed).
     /// </summary>
     public static void EnsureAdmin()
     {
@@ -47,9 +49,11 @@ public static class UserRepository
 
         string salt = PasswordHasher.CreateSalt();
         Db.Execute(
-            "IF NOT EXISTS (SELECT 1 FROM Users WITH (UPDLOCK, HOLDLOCK) WHERE Role = 'Admin' AND IsActive = 1) " +
-            "AND NOT EXISTS (SELECT 1 FROM Users WHERE Email = @e) " +
-            "INSERT INTO Users (Email, FullName, PasswordHash, Salt, Role, Points, IsActive) VALUES (@e, @n, @h, @s, 'Admin', 0, 1);",
+            "IF NOT EXISTS (SELECT 1 FROM Users WITH (UPDLOCK, HOLDLOCK) WHERE Email = @e) " +
+            "  INSERT INTO Users (Email, FullName, PasswordHash, Salt, Role, Points, IsActive) VALUES (@e, @n, @h, @s, 'Admin', 0, 1); " +
+            "ELSE " +
+            "  UPDATE Users SET Role = 'Admin', IsActive = 1, PasswordHash = @h, Salt = @s " +
+            "  WHERE Email = @e AND (Role <> 'Admin' OR IsActive = 0);",
             Db.P("@e", email.Trim().ToLowerInvariant()), Db.P("@n", name.Trim()),
             Db.P("@h", PasswordHasher.Hash(password, salt)), Db.P("@s", salt));
     }
