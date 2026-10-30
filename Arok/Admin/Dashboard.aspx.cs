@@ -44,6 +44,7 @@ public partial class Admin_Dashboard : Page
         foreach (DataRow row in categories.Rows) _maxCategory = Math.Max(_maxCategory, Convert.ToDecimal(row["Total"]));
         rptCategories.DataSource = categories;
         rptCategories.DataBind();
+        pnlNoSales.Visible = categories.Rows.Count == 0;
 
         int threshold;
         if (!int.TryParse(ConfigurationManager.AppSettings["LowStockThreshold"], out threshold)) threshold = 5;

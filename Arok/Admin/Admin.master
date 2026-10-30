@@ -13,6 +13,7 @@
             <a runat="server" id="tOrders" href="~/Admin/ManageOrders.aspx">Orders</a>
             <a runat="server" id="tUsers" href="~/Admin/ManageUsers.aspx">Users</a>
             <a runat="server" id="tFeedback" href="~/Admin/FeedbackRatings.aspx">Feedback</a>
+            <asp:LinkButton ID="btnLogout" runat="server" CssClass="admin-logout" OnClick="btnLogout_Click" CausesValidation="false">Log out</asp:LinkButton>
         </nav>
         <asp:ContentPlaceHolder ID="AdminContent" runat="server" />
     </div>

@@ -37,6 +37,7 @@
                     </ItemTemplate>
                 </asp:Repeater>
             </div>
+            <asp:Panel ID="pnlNoSales" runat="server" Visible="false"><p class="muted">No sales yet. Totals per category appear here after the first order.</p></asp:Panel>
         </section>
     </div>
 

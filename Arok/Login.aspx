@@ -40,11 +40,5 @@
                 <asp:HyperLink ID="lnkRegister" runat="server" NavigateUrl="~/Register.aspx">Create an account</asp:HyperLink>
             </p>
         </div>
-
-        <div class="demo-box">
-            <strong>Test accounts</strong><br />
-            Admin: <code>admin@arok.com</code> / <code>Admin@123</code><br />
-            Member: <code>member@arok.com</code> / <code>Member@123</code>
-        </div>
     </div>
 </asp:Content>

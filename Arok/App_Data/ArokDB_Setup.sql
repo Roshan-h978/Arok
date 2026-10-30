@@ -133,20 +133,10 @@ CREATE TABLE Coupons (
 GO
 
 /* ------------------------------------------------------------------
-   Sample data
-   Passwords are stored as salted SHA-256 hashes:
-     admin@arok.com   / Admin@123   (Admin)
-     member@arok.com  / Member@123  (Member)
-     other members    / Demo@1234
+   Starting data: the shop catalogue only. There are no built-in user
+   accounts - the first person to register becomes the administrator
+   (see UserRepository.Register), everyone after that is a member.
    ------------------------------------------------------------------ */
-
-INSERT INTO Users (Email, FullName, PasswordHash, Salt, Phone, Address, Role, Points, IsActive, CreatedAt) VALUES
-('admin@arok.com',  'Arok Administrator', 'pPYx23Id12f65IDVYPTQvCEP5d7zdd3nAUf69uO0kRE=', 'puo87ZzE9+HCWVCcYNHTbA==', '0123456789', 'Arok HQ, Bukit Jalil, Kuala Lumpur', 'Admin', 0, 1, DATEADD(DAY, -60, GETDATE())),
-('member@arok.com', 'Test Member',        'hhsLenjdL8grQe0n2Ym6y6wbsTRlmcYab3OozVR3JGo=', 'l7DHQvUv/LULTz3S9GKuXA==', '0198765432', '12 Jalan Bukit, 57000 Kuala Lumpur', 'Member', 102, 1, DATEADD(DAY, -30, GETDATE())),
-('aina@example.com',   'Aina Rahman',     'cDuHq2JyKkajedhGBlqFd/+djC1aovshOMtGxhUlUzE=', 's8ZKrpHrP6wDhZle9JtJxw==', '0172233445', '8 Jalan Ampang, 50450 Kuala Lumpur', 'Member', 36, 1, DATEADD(DAY, -25, GETDATE())),
-('daniel@example.com', 'Daniel Lee',      'cDuHq2JyKkajedhGBlqFd/+djC1aovshOMtGxhUlUzE=', 's8ZKrpHrP6wDhZle9JtJxw==', '0163344556', '21 Jalan SS2/24, 47300 Petaling Jaya', 'Member', 80, 1, DATEADD(DAY, -20, GETDATE())),
-('priya@example.com',  'Priya Nair',      'cDuHq2JyKkajedhGBlqFd/+djC1aovshOMtGxhUlUzE=', 's8ZKrpHrP6wDhZle9JtJxw==', '0124455667', '5 Lorong Maarof, 59000 Bangsar', 'Member', 51, 1, DATEADD(DAY, -15, GETDATE()));
-GO
 
 INSERT INTO Categories (CategoryName, Description) VALUES
 ('Sneakers', 'Everyday casual sneakers for street and campus.'),
@@ -178,57 +168,5 @@ GO
 
 INSERT INTO Coupons (Code, DiscountPercent, ExpiryDate, IsActive) VALUES
 ('WELCOME10', 10, '2027-12-31', 1),
-('AROK20',    20, '2027-12-31', 1),
-('OLD5',       5, '2024-01-01', 1);
-GO
-
-/* Sample orders (explicit order numbers so ratings can reference them) */
-SET IDENTITY_INSERT Orders ON;
-INSERT INTO Orders (OrderId, UserId, OrderDate, SubTotal, Discount, TotalAmount, PaymentMethod, RecipientName, ContactPhone, ShippingAddress, CouponCode, Status, StatusUpdatedAt) VALUES
-(1001, (SELECT UserId FROM Users WHERE Email = 'member@arok.com'),    DATEADD(DAY, -10, GETDATE()), 189.00,  0.00, 189.00, 'Credit / Debit Card', 'Test Member', '0198765432', '12 Jalan Bukit, 57000 Kuala Lumpur', NULL, 'Delivered', DATEADD(DAY, -7, GETDATE())),
-(1002, (SELECT UserId FROM Users WHERE Email = 'member@arok.com'),    DATEADD(DAY, -6, GETDATE()),  338.00, 33.80, 304.20, 'Online Banking', 'Test Member', '0198765432', '12 Jalan Bukit, 57000 Kuala Lumpur', 'WELCOME10', 'Delivered', DATEADD(DAY, -3, GETDATE())),
-(1003, (SELECT UserId FROM Users WHERE Email = 'member@arok.com'),    DATEADD(DAY, -2, GETDATE()),  229.00,  0.00, 229.00, 'Cash on Delivery', 'Test Member', '0198765432', '12 Jalan Bukit, 57000 Kuala Lumpur', NULL, 'Delivery', DATEADD(DAY, -1, GETDATE())),
-(1004, (SELECT UserId FROM Users WHERE Email = 'member@arok.com'),    DATEADD(HOUR, -3, GETDATE()), 329.00,  0.00, 329.00, 'Credit / Debit Card', 'Test Member', '0198765432', '12 Jalan Bukit, 57000 Kuala Lumpur', NULL, 'Pending', DATEADD(HOUR, -3, GETDATE())),
-(1005, (SELECT UserId FROM Users WHERE Email = 'member@arok.com'),    DATEADD(DAY, -4, GETDATE()),  258.00,  0.00, 258.00, 'Online Banking', 'Test Member', '0198765432', '12 Jalan Bukit, 57000 Kuala Lumpur', NULL, 'Cancelled', DATEADD(DAY, -4, GETDATE())),
-(1006, (SELECT UserId FROM Users WHERE Email = 'aina@example.com'),   DATEADD(DAY, -5, GETDATE()),  219.00,  0.00, 219.00, 'Credit / Debit Card', 'Aina Rahman', '0172233445', '8 Jalan Ampang, 50450 Kuala Lumpur', NULL, 'Delivered', DATEADD(DAY, -2, GETDATE())),
-(1007, (SELECT UserId FROM Users WHERE Email = 'daniel@example.com'), DATEADD(DAY, -3, GETDATE()),  578.00,  0.00, 578.00, 'Online Banking', 'Daniel Lee', '0163344556', '21 Jalan SS2/24, 47300 Petaling Jaya', NULL, 'Delivered', DATEADD(DAY, -1, GETDATE())),
-(1008, (SELECT UserId FROM Users WHERE Email = 'priya@example.com'),  DATEADD(DAY, -1, GETDATE()),  279.00,  0.00, 279.00, 'Credit / Debit Card', 'Priya Nair', '0124455667', '5 Lorong Maarof, 59000 Bangsar', NULL, 'Delivery', DATEADD(HOUR, -6, GETDATE())),
-(1009, (SELECT UserId FROM Users WHERE Email = 'daniel@example.com'), DATEADD(HOUR, -5, GETDATE()), 238.00,  0.00, 238.00, 'Cash on Delivery', 'Daniel Lee', '0163344556', '21 Jalan SS2/24, 47300 Petaling Jaya', NULL, 'Pending', DATEADD(HOUR, -5, GETDATE())),
-(1010, (SELECT UserId FROM Users WHERE Email = 'aina@example.com'),   DATEADD(DAY, -6, GETDATE()),  189.00, 37.80, 151.20, 'Online Banking', 'Aina Rahman', '0172233445', '8 Jalan Ampang, 50450 Kuala Lumpur', 'AROK20', 'Delivered', DATEADD(DAY, -4, GETDATE())),
-(1011, (SELECT UserId FROM Users WHERE Email = 'priya@example.com'),  DATEADD(HOUR, -1, GETDATE()), 249.00,  0.00, 249.00, 'Credit / Debit Card', 'Priya Nair', '0124455667', '5 Lorong Maarof, 59000 Bangsar', NULL, 'Pending', DATEADD(HOUR, -1, GETDATE()));
-SET IDENTITY_INSERT Orders OFF;
-GO
-
-INSERT INTO OrderItems (OrderId, ProductId, Size, Quantity, UnitPrice) VALUES
-(1001, (SELECT ProductId FROM Products WHERE ProductName = 'Arok Street Low'),  42, 1, 189.00),
-(1002, (SELECT ProductId FROM Products WHERE ProductName = 'Sprint Pro'),       41, 1, 259.00),
-(1002, (SELECT ProductId FROM Products WHERE ProductName = 'Beach Slide'),      42, 1,  79.00),
-(1003, (SELECT ProductId FROM Products WHERE ProductName = 'Trainer Max'),      41, 1, 229.00),
-(1004, (SELECT ProductId FROM Products WHERE ProductName = 'Oxford Leather'),   42, 1, 329.00),
-(1005, (SELECT ProductId FROM Products WHERE ProductName = 'Canvas Classic'),   40, 2, 129.00),
-(1006, (SELECT ProductId FROM Products WHERE ProductName = 'Urban High-Top'),   39, 1, 219.00),
-(1007, (SELECT ProductId FROM Products WHERE ProductName = 'Chelsea Boot'),     43, 1, 349.00),
-(1007, (SELECT ProductId FROM Products WHERE ProductName = 'Trainer Max'),      43, 1, 229.00),
-(1008, (SELECT ProductId FROM Products WHERE ProductName = 'Cloud Runner'),     38, 1, 279.00),
-(1009, (SELECT ProductId FROM Products WHERE ProductName = 'Kids Dash Runner'), 31, 2, 119.00),
-(1010, (SELECT ProductId FROM Products WHERE ProductName = 'Arok Street Low'),  38, 1, 189.00),
-(1011, (SELECT ProductId FROM Products WHERE ProductName = 'Penny Loafer'),     40, 1, 249.00);
-GO
-
-INSERT INTO Ratings (UserId, ProductId, OrderId, Stars, Comment, CreatedAt) VALUES
-((SELECT UserId FROM Users WHERE Email = 'member@arok.com'),    (SELECT ProductId FROM Products WHERE ProductName = 'Arok Street Low'), 1001, 5, 'Very comfortable for daily walks and the sizing is spot on.', DATEADD(DAY, -6, GETDATE())),
-((SELECT UserId FROM Users WHERE Email = 'member@arok.com'),    (SELECT ProductId FROM Products WHERE ProductName = 'Sprint Pro'),      1002, 4, 'Light and fast. Runs slightly narrow, so consider half a size up.', DATEADD(DAY, -2, GETDATE())),
-((SELECT UserId FROM Users WHERE Email = 'aina@example.com'),   (SELECT ProductId FROM Products WHERE ProductName = 'Urban High-Top'),  1006, 4, 'Looks great and the grip is good in the rain.', DATEADD(DAY, -1, GETDATE())),
-((SELECT UserId FROM Users WHERE Email = 'daniel@example.com'), (SELECT ProductId FROM Products WHERE ProductName = 'Chelsea Boot'),    1007, 5, 'Premium leather, well worth the price. Delivery was quick.', DATEADD(HOUR, -12, GETDATE())),
-((SELECT UserId FROM Users WHERE Email = 'aina@example.com'),   (SELECT ProductId FROM Products WHERE ProductName = 'Arok Street Low'), 1010, 4, 'Good value and very easy to clean.', DATEADD(DAY, -3, GETDATE()));
-GO
-
-INSERT INTO Wishlist (UserId, ProductId) VALUES
-((SELECT UserId FROM Users WHERE Email = 'member@arok.com'), (SELECT ProductId FROM Products WHERE ProductName = 'Chelsea Boot')),
-((SELECT UserId FROM Users WHERE Email = 'member@arok.com'), (SELECT ProductId FROM Products WHERE ProductName = 'Cloud Runner'));
-GO
-
-INSERT INTO Feedback (Name, Email, Message, CreatedAt) VALUES
-('Kevin Tan', 'kevin@example.com', 'The website is very easy to use on my phone. Please add more sizes for the Chelsea Boot.', DATEADD(DAY, -4, GETDATE())),
-('Mei Ling',  'meiling@example.com', 'Delivery was fast and the order tracking page is helpful. Would love to see a size guide.', DATEADD(DAY, -1, GETDATE()));
+('AROK20',    20, '2027-12-31', 1);
 GO

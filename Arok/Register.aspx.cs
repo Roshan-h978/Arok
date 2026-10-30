@@ -26,10 +26,16 @@ public partial class RegisterPage : Page
 
         string name = txtName.Text.Trim();
         string email = txtEmail.Text.Trim().ToLowerInvariant();
-        int userId = UserRepository.Register(name, email, txtPhone.Text, txtAddress.Text, txtPassword.Text);
+        string role;
+        int userId = UserRepository.Register(name, email, txtPhone.Text, txtAddress.Text, txtPassword.Text, out role);
 
-        Auth.SignIn(userId, email, name, "Member", false);
+        Auth.SignIn(userId, email, name, role, false);
         EmailService.SendWelcome(email, name);
+        if (role == "Admin")
+        {
+            Ui.Flash("Welcome, " + name + "! You are the first account, so you are the store administrator.", "success");
+            Response.Redirect("~/Admin/Dashboard.aspx");
+        }
         Ui.Flash("Welcome to Arok, " + name + "! Use code WELCOME10 for 10% off your first order.", "success");
 
         string returnUrl = Request.QueryString["ReturnUrl"];

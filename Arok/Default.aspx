@@ -46,7 +46,7 @@
     <!-- Featured / best rated (Repeater + ProductCard user control) -->
     <section class="section">
         <div class="section-head">
-            <h2>Top rated</h2>
+            <h2>Featured</h2>
             <a href="Products.aspx?sort=rating">See more</a>
         </div>
         <div class="product-grid">

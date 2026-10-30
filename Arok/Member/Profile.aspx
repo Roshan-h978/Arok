@@ -1,9 +1,12 @@
 <%@ Page Title="My account" Language="C#" MasterPageFile="~/Site.master" AutoEventWireup="true" CodeFile="Profile.aspx.cs" Inherits="Member_Profile" %>
 
 <asp:Content ID="cMain" ContentPlaceHolderID="MainContent" runat="server">
-    <div class="page-head">
-        <h1>Hi, <asp:Literal ID="litFirstName" runat="server" /></h1>
-        <p>Manage your profile, password and loyalty rewards.</p>
+    <div class="page-head page-head-row">
+        <div>
+            <h1>Hi, <asp:Literal ID="litFirstName" runat="server" /></h1>
+            <p>Manage your profile, password and loyalty rewards.</p>
+        </div>
+        <asp:LinkButton ID="btnLogout" runat="server" CssClass="btn btn-danger btn-sm" OnClick="btnLogout_Click" CausesValidation="false">Log out</asp:LinkButton>
     </div>
 
     <div class="layout-aside">

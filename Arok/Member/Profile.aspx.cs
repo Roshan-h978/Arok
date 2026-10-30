@@ -66,4 +66,10 @@ public partial class Member_Profile : Page
         Ui.Flash("Your password has been changed.", "success");
         Response.Redirect(Request.RawUrl);
     }
+
+    protected void btnLogout_Click(object sender, EventArgs e)
+    {
+        Auth.SignOut();
+        Response.Redirect("~/Default.aspx");
+    }
 }

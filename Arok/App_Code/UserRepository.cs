@@ -21,16 +21,21 @@ public static class UserRepository
         return Convert.ToInt32(Db.Scalar("SELECT COUNT(*) FROM Users WHERE Email = @e", Db.P("@e", email.Trim()))) > 0;
     }
 
-    /// <summary>Creates a member account and returns the new UserId.</summary>
-    public static int Register(string fullName, string email, string phone, string address, string password)
+    /// <summary>
+    /// Creates an account and returns the new UserId. While the store has no administrator yet
+    /// (a brand-new database), the first account to register becomes the Admin; everyone after is a Member.
+    /// </summary>
+    public static int Register(string fullName, string email, string phone, string address, string password, out string role)
     {
         string salt = PasswordHasher.CreateSalt();
-        object id = Db.Scalar(
+        DataRow row = Db.QueryRow(
+            "DECLARE @role NVARCHAR(10) = CASE WHEN EXISTS (SELECT 1 FROM Users WITH (UPDLOCK, HOLDLOCK) WHERE Role = 'Admin') THEN 'Member' ELSE 'Admin' END; " +
             "INSERT INTO Users (Email, FullName, PasswordHash, Salt, Phone, Address, Role, Points, IsActive) " +
-            "VALUES (@e, @n, @h, @s, @p, @a, 'Member', 0, 1); SELECT CAST(SCOPE_IDENTITY() AS INT);",
+            "VALUES (@e, @n, @h, @s, @p, @a, @role, 0, 1); SELECT CAST(SCOPE_IDENTITY() AS INT) AS UserId, @role AS Role;",
             Db.P("@e", email.Trim()), Db.P("@n", fullName.Trim()), Db.P("@h", PasswordHasher.Hash(password, salt)),
             Db.P("@s", salt), Db.P("@p", phone.Trim()), Db.P("@a", address.Trim()));
-        return Convert.ToInt32(id);
+        role = row["Role"].ToString();
+        return Convert.ToInt32(row["UserId"]);
     }
 
     public static void UpdateProfile(int userId, string fullName, string phone, string address)

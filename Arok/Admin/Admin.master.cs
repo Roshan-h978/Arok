@@ -16,6 +16,12 @@ public partial class AdminMaster : MasterPage
         Mark(tFeedback, page == "feedbackratings");
     }
 
+    protected void btnLogout_Click(object sender, EventArgs e)
+    {
+        Auth.SignOut();
+        Response.Redirect("~/Default.aspx");
+    }
+
     private static void Mark(HtmlAnchor link, bool active)
     {
         if (!active) return;

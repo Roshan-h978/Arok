@@ -573,6 +573,10 @@ textarea.input { min-height: 130px; resize: vertical; }
 .admin-tabs a { padding: 9px 18px; border-radius: 999px; text-decoration: none; font-weight: 550; font-size: .88rem; white-space: nowrap; color: var(--muted); transition: all .2s; }
 .admin-tabs a:hover { color: var(--ink); background: rgba(18, 18, 18, .05); }
 .admin-tabs a.active { background: var(--ink); color: #fff; }
+.admin-tabs a.admin-logout { margin-left: auto; color: var(--danger); }
+.admin-tabs a.admin-logout:hover { background: var(--danger-soft); color: var(--danger); }
+.page-head-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.page-head-row .btn { flex: none; margin-top: 4px; }
 .kpis { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
 .kpi {
     background: var(--card); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur);
