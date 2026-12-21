@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copy to Admin.config and fill in. The admin account is created from these on first start. -->
+<appSettings>
+    <add key="AdminEmail" value="admin@example.com" />
+    <add key="AdminPassword" value="choose-a-strong-password" />
+</appSettings>

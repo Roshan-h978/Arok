@@ -31,6 +31,17 @@ public static class CartRepository
     /// <summary>Adds a product to the cart (or increases the quantity) after checking stock.</summary>
     public static bool Add(int userId, int productId, int size, int quantity, out string message)
     {
+        if (quantity < 1 || quantity > MaxPerLine)
+        {
+            message = "Quantity must be between 1 and " + MaxPerLine + ".";
+            return false;
+        }
+        if (size < 1)
+        {
+            message = "Please choose a valid shoe size.";
+            return false;
+        }
+
         DataRow product = Db.QueryRow("SELECT ProductName, Stock, IsActive FROM Products WHERE ProductId = @p", Db.P("@p", productId));
         if (product == null || !Convert.ToBoolean(product["IsActive"]))
         {
@@ -75,7 +86,7 @@ public static class CartRepository
     public static bool UpdateQuantity(int userId, int cartItemId, int quantity, out string message)
     {
         DataRow line = Db.QueryRow(
-            "SELECT ci.ProductId, p.ProductName, p.Stock, " +
+            "SELECT ci.ProductId, p.ProductName, p.Stock, p.IsActive, " +
             "(SELECT ISNULL(SUM(x.Quantity), 0) FROM CartItems x WHERE x.UserId = ci.UserId AND x.ProductId = ci.ProductId AND x.CartItemId <> ci.CartItemId) AS OtherQty " +
             "FROM CartItems ci INNER JOIN Products p ON p.ProductId = ci.ProductId WHERE ci.CartItemId = @id AND ci.UserId = @u",
             Db.P("@id", cartItemId), Db.P("@u", userId));
@@ -83,6 +94,11 @@ public static class CartRepository
         if (line == null)
         {
             message = "That cart item was not found.";
+            return false;
+        }
+        if (!Convert.ToBoolean(line["IsActive"]))
+        {
+            message = line["ProductName"] + " is no longer available. Remove it from your cart.";
             return false;
         }
         if (quantity < 1 || quantity > MaxPerLine)

@@ -10,7 +10,7 @@ public static class OrderRepository
     public const string Delivered = "Delivered";
     public const string Cancelled = "Cancelled";
 
-    /// <summary>1 loyalty point for every RM 10 spent.</summary>
+    /// <summary>1 loyalty point for every Rs 10 spent.</summary>
     public static int PointsFor(decimal total)
     {
         return (int)Math.Floor(total / 10m);
@@ -41,7 +41,7 @@ public static class OrderRepository
         {
             DataTable items = tx.Query(
                 "SELECT ci.ProductId, ci.Size, ci.Quantity, p.Price, p.Stock, p.ProductName, p.IsActive " +
-                "FROM CartItems ci INNER JOIN Products p ON p.ProductId = ci.ProductId WHERE ci.UserId = @u",
+                "FROM CartItems ci WITH (UPDLOCK, HOLDLOCK) INNER JOIN Products p ON p.ProductId = ci.ProductId WHERE ci.UserId = @u",
                 Db.P("@u", userId));
 
             if (items.Rows.Count == 0)
@@ -154,8 +154,14 @@ public static class OrderRepository
                 return false;
             }
 
-            tx.Execute("UPDATE Orders SET Status = 'Cancelled', StatusUpdatedAt = GETDATE() WHERE OrderId = @id AND Status = 'Pending'",
-                       Db.P("@id", orderId));
+            int changed = tx.Execute("UPDATE Orders SET Status = 'Cancelled', StatusUpdatedAt = GETDATE() WHERE OrderId = @id AND Status = 'Pending'",
+                                     Db.P("@id", orderId));
+            if (changed == 0)
+            {
+                message = "This order was changed by someone else. Refresh the page and try again.";
+                tx.Rollback();
+                return false;
+            }
 
             DataTable items = tx.Query("SELECT ProductId, Quantity FROM OrderItems WHERE OrderId = @id", Db.P("@id", orderId));
             foreach (DataRow item in items.Rows)

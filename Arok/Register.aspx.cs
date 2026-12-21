@@ -30,7 +30,7 @@ public partial class RegisterPage : Page
 
         Auth.SignIn(userId, email, name, "Member", false);
         EmailService.SendWelcome(email, name);
-        Ui.Flash("Welcome to Arok, " + name + "! Use code WELCOME10 for 10% off your first order.", "success");
+        Ui.Flash("Welcome to Arok, " + name + "! Your account is ready.", "success");
 
         string returnUrl = Request.QueryString["ReturnUrl"];
         if (!string.IsNullOrEmpty(returnUrl) && returnUrl.StartsWith("/") && !returnUrl.StartsWith("//"))

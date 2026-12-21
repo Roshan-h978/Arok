@@ -64,20 +64,24 @@
                     </InsertItemTemplate>
                 </asp:TemplateField>
 
-                <asp:TemplateField HeaderText="Price (RM)">
+                <asp:TemplateField HeaderText="Price (Rs)">
                     <EditItemTemplate>
                         <asp:TextBox ID="txtPrice" runat="server" CssClass="input" TextMode="Number" step="0.01" Text='<%# Bind("Price", "{0:0.00}") %>' />
                         <asp:RequiredFieldValidator ID="rfvPrice" runat="server" ControlToValidate="txtPrice" ValidationGroup="product"
                             ErrorMessage="Price is required." Text="Required." CssClass="validator" Display="Dynamic" />
                         <asp:RangeValidator ID="rvPrice" runat="server" ControlToValidate="txtPrice" ValidationGroup="product" Type="Double"
-                            MinimumValue="0" MaximumValue="99999" ErrorMessage="Price must be between 0 and 99,999." Text="0 - 99,999." CssClass="validator" Display="Dynamic" />
+                            MinimumValue="0.01" MaximumValue="99999" ErrorMessage="Price must be between 0.01 and 99,999." Text="Enter a price from Rs 0.01 to Rs 99,999." CssClass="validator" Display="Dynamic" />
+                        <asp:RegularExpressionValidator ID="revPrice" runat="server" ControlToValidate="txtPrice" ValidationGroup="product"
+                            ValidationExpression="^\d{1,5}(\.\d{1,2})?$" ErrorMessage="Use up to two decimal places." Text="Use up to two decimal places." CssClass="validator" Display="Dynamic" />
                     </EditItemTemplate>
                     <InsertItemTemplate>
                         <asp:TextBox ID="txtPrice" runat="server" CssClass="input" TextMode="Number" step="0.01" Text='<%# Bind("Price") %>' />
                         <asp:RequiredFieldValidator ID="rfvPrice" runat="server" ControlToValidate="txtPrice" ValidationGroup="product"
                             ErrorMessage="Price is required." Text="Required." CssClass="validator" Display="Dynamic" />
                         <asp:RangeValidator ID="rvPrice" runat="server" ControlToValidate="txtPrice" ValidationGroup="product" Type="Double"
-                            MinimumValue="0" MaximumValue="99999" ErrorMessage="Price must be between 0 and 99,999." Text="0 - 99,999." CssClass="validator" Display="Dynamic" />
+                            MinimumValue="0.01" MaximumValue="99999" ErrorMessage="Price must be between 0.01 and 99,999." Text="Enter a price from Rs 0.01 to Rs 99,999." CssClass="validator" Display="Dynamic" />
+                        <asp:RegularExpressionValidator ID="revPrice" runat="server" ControlToValidate="txtPrice" ValidationGroup="product"
+                            ValidationExpression="^\d{1,5}(\.\d{1,2})?$" ErrorMessage="Use up to two decimal places." Text="Use up to two decimal places." CssClass="validator" Display="Dynamic" />
                     </InsertItemTemplate>
                 </asp:TemplateField>
 

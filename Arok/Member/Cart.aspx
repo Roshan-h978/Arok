@@ -45,7 +45,7 @@
             <asp:Panel ID="pnlCoupon" runat="server" CssClass="field" DefaultButton="btnApply">
                 <label for="<%= txtCoupon.ClientID %>">Coupon code</label>
                 <div class="input-row">
-                    <asp:TextBox ID="txtCoupon" runat="server" CssClass="input" MaxLength="20" placeholder="e.g. WELCOME10" style="text-transform:uppercase" />
+                    <asp:TextBox ID="txtCoupon" runat="server" CssClass="input" MaxLength="20" placeholder="Enter coupon code" style="text-transform:uppercase" />
                     <asp:Button ID="btnApply" runat="server" Text="Apply" CssClass="btn btn-outline" OnClick="btnApply_Click" ValidationGroup="coupon" />
                 </div>
                 <asp:RequiredFieldValidator ID="rfvCoupon" runat="server" ControlToValidate="txtCoupon" ValidationGroup="coupon"

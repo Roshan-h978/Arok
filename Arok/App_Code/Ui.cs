@@ -12,7 +12,7 @@ public static class Ui
     public static string Money(object value)
     {
         decimal amount = (value == null || value == DBNull.Value) ? 0m : Convert.ToDecimal(value);
-        return "RM " + amount.ToString("N2", Inv);
+        return "Rs " + amount.ToString("N2", Inv);
     }
 
     public static string Date(object value)

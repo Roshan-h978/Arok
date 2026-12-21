@@ -74,7 +74,7 @@
                                 ErrorMessage="Enter the 3 or 4 digit CVV." Text="3-4 digits." CssClass="validator" Display="Dynamic" />
                         </div>
                     </div>
-                    <p class="hint muted" style="font-size:.8rem;margin:0">Demo payment: card details are checked for format only and are never stored.</p>
+                    <p class="hint muted" style="font-size:.8rem;margin:0">Online card processing is not configured. Card details are not charged or stored.</p>
                 </div>
             </section>
         </asp:Panel>

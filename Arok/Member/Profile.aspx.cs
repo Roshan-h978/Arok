@@ -24,7 +24,7 @@ public partial class Member_Profile : Page
         litPoints.Text = points.ToString();
         int toNext = Ui.PointsToNextBadge(points);
         litNextBadge.Text = toNext > 0
-            ? toNext + " more points to reach " + (BadgeName == "Bronze" ? "Silver" : "Gold") + ". You earn 1 point for every RM 10 spent."
+            ? toNext + " more points to reach " + (BadgeName == "Bronze" ? "Silver" : "Gold") + ". You earn 1 point for every Rs 10 spent."
             : "You have reached our top Gold level. Thank you for shopping with Arok!";
 
         litOrders.Text = OrderRepository.GetByUser(Auth.UserId, null).Rows.Count.ToString();

@@ -30,6 +30,7 @@ public static class CategoryRepository
     [DataObjectMethod(DataObjectMethodType.Insert)]
     public static void Insert(string CategoryName, string Description)
     {
+        Validate(CategoryName, Description);
         if (NameExists(CategoryName, 0)) throw new ApplicationException("A category called '" + CategoryName.Trim() + "' already exists.");
         Db.Execute("INSERT INTO Categories (CategoryName, Description) VALUES (@n, @d)",
                    Db.P("@n", CategoryName.Trim()), Db.P("@d", string.IsNullOrWhiteSpace(Description) ? null : Description.Trim()));
@@ -38,10 +39,21 @@ public static class CategoryRepository
     [DataObjectMethod(DataObjectMethodType.Update)]
     public static void Update(int CategoryId, string CategoryName, string Description)
     {
+        Validate(CategoryName, Description);
+        if (CategoryId <= 0) throw new ApplicationException("Choose a valid category.");
         if (NameExists(CategoryName, CategoryId)) throw new ApplicationException("A category called '" + CategoryName.Trim() + "' already exists.");
         Db.Execute("UPDATE Categories SET CategoryName = @n, Description = @d WHERE CategoryId = @id",
                    Db.P("@n", CategoryName.Trim()), Db.P("@d", string.IsNullOrWhiteSpace(Description) ? null : Description.Trim()),
                    Db.P("@id", CategoryId));
+    }
+
+    private static void Validate(string name, string description)
+    {
+        string value = name == null ? string.Empty : name.Trim();
+        if (value.Length < 2 || value.Length > 50)
+            throw new ApplicationException("Category names must contain 2 to 50 characters.");
+        if (!string.IsNullOrWhiteSpace(description) && description.Trim().Length > 255)
+            throw new ApplicationException("Category descriptions can contain at most 255 characters.");
     }
 
     /// <summary>A category that still has products cannot be deleted.</summary>

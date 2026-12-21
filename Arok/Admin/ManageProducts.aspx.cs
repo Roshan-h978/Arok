@@ -53,6 +53,8 @@ public partial class Admin_ManageProducts : Page
     // ----- Insert -----
     protected void dvProduct_ItemInserting(object sender, DetailsViewInsertEventArgs e)
     {
+        Page.Validate("product");
+        if (!Page.IsValid) { e.Cancel = true; return; }
         string error;
         string path = SaveImage((FileUpload)dvProduct.FindControl("fuImage"), out error);
         if (error != null) { ShowMessage(error, false); e.Cancel = true; return; }
@@ -77,6 +79,8 @@ public partial class Admin_ManageProducts : Page
     // ----- Update -----
     protected void dvProduct_ItemUpdating(object sender, DetailsViewUpdateEventArgs e)
     {
+        Page.Validate("product");
+        if (!Page.IsValid) { e.Cancel = true; return; }
         string error;
         string path = SaveImage((FileUpload)dvProduct.FindControl("fuImage"), out error);
         if (error != null) { ShowMessage(error, false); e.Cancel = true; return; }

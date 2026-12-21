@@ -87,7 +87,7 @@ public static class EmailService
     public static bool SendWelcome(string email, string fullName)
     {
         return Send(email, "Welcome to Arok",
-            "<p>Hi " + Enc(fullName) + ",</p><p>Your Arok account is ready. Use code <b>WELCOME10</b> at checkout for 10% off your first pair.</p>");
+            "<p>Hi " + Enc(fullName) + ",</p><p>Your Arok account is ready. Sign in any time to browse the latest products and track your orders.</p>");
     }
 
     private static string ItemsTable(int orderId, DataRow order)

@@ -2,6 +2,7 @@ using System;
 using System.ComponentModel;
 using System.Configuration;
 using System.Data;
+using System.Text.RegularExpressions;
 
 /// <summary>Data access for Users: registration, login, profile and admin management.</summary>
 [DataObject(true)]
@@ -100,13 +101,19 @@ public static class UserRepository
     [DataObjectMethod(DataObjectMethodType.Update)]
     public static void AdminUpdate(int UserId, string FullName, string Phone, string Role, int Points, bool IsActive)
     {
+        string name = FullName == null ? string.Empty : FullName.Trim();
+        string phone = Phone == null ? string.Empty : Phone.Trim();
+        if (!Regex.IsMatch(name, @"^[A-Za-z][A-Za-z .'-]{1,99}$"))
+            throw new ApplicationException("Enter a valid full name using 2 to 100 letters, spaces, dots, apostrophes or hyphens.");
+        if (phone.Length > 0 && !Regex.IsMatch(phone, @"^\+?[0-9]{9,14}$"))
+            throw new ApplicationException("Phone numbers must contain 9 to 14 digits, with an optional + at the start.");
         if (Role != "Admin" && Role != "Member") throw new ApplicationException("Role must be Admin or Member.");
-        if (Points < 0) throw new ApplicationException("Points cannot be negative.");
+        if (Points < 0 || Points > 1000000) throw new ApplicationException("Points must be between 0 and 1,000,000.");
         if (UserId == Auth.UserId && (!IsActive || Role != "Admin"))
             throw new ApplicationException("You cannot deactivate or demote your own admin account.");
 
         Db.Execute("UPDATE Users SET FullName = @n, Phone = @p, Role = @r, Points = @pts, IsActive = @act WHERE UserId = @id",
-                   Db.P("@n", FullName.Trim()), Db.P("@p", Phone == null ? null : Phone.Trim()), Db.P("@r", Role),
+                   Db.P("@n", name), Db.P("@p", phone.Length == 0 ? null : phone), Db.P("@r", Role),
                    Db.P("@pts", Points), Db.P("@act", IsActive), Db.P("@id", UserId));
     }
 

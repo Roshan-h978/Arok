@@ -3,7 +3,7 @@
    ---------------------------------------------------------------------
    This script is run automatically the first time the website starts
    (see App_Code/DbInitializer.cs). It creates App_Data\ArokDB.mdf,
-   builds all tables with their constraints and inserts sample data.
+   builds all tables with their constraints and creates the default categories.
    It can also be run by hand in SSMS / Visual Studio against an
    empty database.
    ===================================================================== */
@@ -133,7 +133,8 @@ CREATE TABLE Coupons (
 GO
 
 /* ------------------------------------------------------------------
-   Starting data: the shop catalogue only. There are no built-in user
+   Starting data: category names only. Add real products in the admin area.
+   There are no built-in user
    accounts - the administrator is created on startup from AdminEmail /
    AdminPassword in Web.config (see UserRepository.EnsureAdmin), and
    everyone who registers on the website is a member.
@@ -146,28 +147,4 @@ INSERT INTO Categories (CategoryName, Description) VALUES
 ('Boots',    'Durable boots for city style and outdoor trails.'),
 ('Kids',     'Light, comfortable shoes for growing feet.'),
 ('Sandals',  'Slides and sandals for warm days.');
-GO
-
-INSERT INTO Products (CategoryId, ProductName, Description, Price, Stock, ImageUrl, Brand, IsActive, CreatedAt) VALUES
-((SELECT CategoryId FROM Categories WHERE CategoryName = 'Sneakers'), 'Arok Street Low', 'Our signature low-top sneaker with a cushioned insole, breathable lining and a durable rubber cupsole. Clean enough for class, tough enough for the weekend.', 189.00, 25, 'images/products/street-low.jpg', 'Arok', 1, DATEADD(DAY, -40, GETDATE())),
-((SELECT CategoryId FROM Categories WHERE CategoryName = 'Sneakers'), 'Canvas Classic', 'A timeless canvas sneaker with a vulcanised sole. Lightweight, easy to clean and goes with everything.', 129.00, 40, 'images/products/canvas-classic.jpg', 'Kaya', 1, DATEADD(DAY, -38, GETDATE())),
-((SELECT CategoryId FROM Categories WHERE CategoryName = 'Sneakers'), 'Urban High-Top', 'High-top sneaker with padded ankle collar and grippy outsole for all-day city wear.', 219.00, 18, 'images/products/urban-high-top.jpg', 'Arok', 1, DATEADD(DAY, -12, GETDATE())),
-((SELECT CategoryId FROM Categories WHERE CategoryName = 'Sports'),   'Sprint Pro', 'Responsive running shoe with a lightweight foam midsole and engineered mesh upper for fast training sessions.', 259.00, 30, 'images/products/sprint-pro.jpg', 'Stride', 1, DATEADD(DAY, -35, GETDATE())),
-((SELECT CategoryId FROM Categories WHERE CategoryName = 'Sports'),   'Trainer Max', 'Stable gym and cross-training shoe with a wide base, firm heel and flexible forefoot.', 229.00, 22, 'images/products/trainer-max.jpg', 'Stride', 1, DATEADD(DAY, -30, GETDATE())),
-((SELECT CategoryId FROM Categories WHERE CategoryName = 'Sports'),   'Cloud Runner', 'Maximum cushioning for long runs. Soft landings and a smooth heel-to-toe transition.', 279.00, 4, 'images/products/cloud-runner.jpg', 'Arok', 1, DATEADD(DAY, -8, GETDATE())),
-((SELECT CategoryId FROM Categories WHERE CategoryName = 'Sports'),   'Trail Blazer', 'Trail running shoe with deep lugs, toe protection and a water-resistant upper.', 299.00, 12, 'images/products/trail-blazer.jpg', 'Himal', 1, DATEADD(DAY, -20, GETDATE())),
-((SELECT CategoryId FROM Categories WHERE CategoryName = 'Formal'),   'Oxford Leather', 'Hand-finished full-grain leather Oxford with a closed lacing system and leather sole.', 329.00, 15, 'images/products/oxford-leather.jpg', 'Regent', 1, DATEADD(DAY, -45, GETDATE())),
-((SELECT CategoryId FROM Categories WHERE CategoryName = 'Formal'),   'Derby Classic', 'Versatile black Derby with open lacing for a comfortable fit from office to evening.', 289.00, 3, 'images/products/derby-classic.jpg', 'Regent', 1, DATEADD(DAY, -28, GETDATE())),
-((SELECT CategoryId FROM Categories WHERE CategoryName = 'Formal'),   'Penny Loafer', 'Slip-on suede loafer with a cushioned footbed. Smart-casual comfort without laces.', 249.00, 10, 'images/products/penny-loafer.jpg', 'Regent', 1, DATEADD(DAY, -18, GETDATE())),
-((SELECT CategoryId FROM Categories WHERE CategoryName = 'Boots'),    'Chelsea Boot', 'Classic leather Chelsea boot with elastic side panels and a pull tab for easy on and off.', 349.00, 9, 'images/products/chelsea-boot.jpg', 'Himal', 1, DATEADD(DAY, -33, GETDATE())),
-((SELECT CategoryId FROM Categories WHERE CategoryName = 'Boots'),    'Summit Hiker', 'Waterproof hiking boot with ankle support and a high-traction outsole for rough terrain.', 389.00, 7, 'images/products/summit-hiker.jpg', 'Himal', 1, DATEADD(DAY, -15, GETDATE())),
-((SELECT CategoryId FROM Categories WHERE CategoryName = 'Kids'),     'Kids Dash Runner', 'Bright, lightweight runner for active kids, with a soft collar and non-marking sole.', 119.00, 20, 'images/products/kids-dash-runner.jpg', 'Stride', 1, DATEADD(DAY, -22, GETDATE())),
-((SELECT CategoryId FROM Categories WHERE CategoryName = 'Kids'),     'Kids Easy Strap', 'Hook-and-loop strap sneaker that little ones can put on by themselves.', 99.00, 2, 'images/products/kids-easy-strap.jpg', 'Kaya', 1, DATEADD(DAY, -10, GETDATE())),
-((SELECT CategoryId FROM Categories WHERE CategoryName = 'Sandals'),  'Beach Slide', 'Soft, water-friendly slide with a contoured footbed. Perfect for the pool or the beach.', 79.00, 50, 'images/products/beach-slide.jpg', 'Kaya', 1, DATEADD(DAY, -50, GETDATE())),
-((SELECT CategoryId FROM Categories WHERE CategoryName = 'Sandals'),  'Comfort Sandal', 'Adjustable strap sandal with arch support for long summer walks.', 109.00, 0, 'images/products/comfort-sandal.jpg', 'Arok', 1, DATEADD(DAY, -5, GETDATE()));
-GO
-
-INSERT INTO Coupons (Code, DiscountPercent, ExpiryDate, IsActive) VALUES
-('WELCOME10', 10, '2027-12-31', 1),
-('AROK20',    20, '2027-12-31', 1);
 GO

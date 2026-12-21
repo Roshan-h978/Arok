@@ -37,9 +37,15 @@ public static class DbInitializer
 
         SqlConnectionStringBuilder builder = new SqlConnectionStringBuilder(Db.ConnectionString);
         string attach = builder.AttachDBFilename;
-        if (string.IsNullOrEmpty(attach)) return; // a normal server database is being used
-
         string dataDir = HostingEnvironment.MapPath("~/App_Data");
+        if (string.IsNullOrEmpty(attach))
+        {
+            // A normal server database (for example Azure SQL on the hosted demo): create the
+            // tables the first time, then optionally load the demo catalogue.
+            PrepareServerDatabase(dataDir);
+            return;
+        }
+
         string fileName = attach.Replace("|DataDirectory|", string.Empty).TrimStart('\\', '/');
         string mdfPath = Path.IsPathRooted(fileName) ? fileName : Path.Combine(dataDir, fileName);
         if (File.Exists(mdfPath)) return;
@@ -103,6 +109,31 @@ public static class DbInitializer
             }
         }
         SqlConnection.ClearAllPools();
+    }
+
+    private static void PrepareServerDatabase(string dataDir)
+    {
+        using (SqlConnection con = new SqlConnection(Db.ConnectionString))
+        {
+            con.Open();
+            bool hasTables;
+            using (SqlCommand check = new SqlCommand("SELECT CASE WHEN OBJECT_ID(N'dbo.Users', N'U') IS NULL THEN 0 ELSE 1 END", con))
+                hasTables = (int)check.ExecuteScalar() == 1;
+            if (!hasTables) RunScript(con, Path.Combine(dataDir, "ArokDB_Setup.sql"));
+
+            string seed = ConfigurationManager.AppSettings["SeedDemoData"];
+            if (string.Equals(seed, "true", StringComparison.OrdinalIgnoreCase))
+                RunScript(con, Path.Combine(dataDir, "ArokDB_Demo.sql")); // adds products only to an empty store
+        }
+    }
+
+    private static void RunScript(SqlConnection con, string scriptPath)
+    {
+        string script = File.ReadAllText(scriptPath);
+        foreach (string batch in Regex.Split(script, @"^\s*GO\s*$", RegexOptions.Multiline | RegexOptions.IgnoreCase))
+        {
+            if (batch.Trim().Length > 0) Run(con, batch);
+        }
     }
 
     private static void Run(SqlConnection con, string sql)

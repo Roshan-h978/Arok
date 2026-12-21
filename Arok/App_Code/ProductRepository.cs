@@ -130,6 +130,7 @@ public static class ProductRepository
     [DataObjectMethod(DataObjectMethodType.Insert)]
     public static void Insert(int CategoryId, string ProductName, string Brand, string Description, decimal Price, int Stock, string ImageUrl, bool IsActive)
     {
+        ValidateProduct(CategoryId, ProductName, Brand, Description, Price, Stock);
         Db.Execute("INSERT INTO Products (CategoryId, ProductName, Brand, Description, Price, Stock, ImageUrl, IsActive) " +
                    "VALUES (@cat, @name, @brand, @desc, @price, @stock, @img, @active)",
                    Db.P("@cat", CategoryId), Db.P("@name", ProductName.Trim()), Db.P("@brand", Clean(Brand)),
@@ -140,11 +141,30 @@ public static class ProductRepository
     [DataObjectMethod(DataObjectMethodType.Update)]
     public static void Update(int ProductId, int CategoryId, string ProductName, string Brand, string Description, decimal Price, int Stock, string ImageUrl, bool IsActive)
     {
+        if (ProductId <= 0) throw new ApplicationException("Choose a valid product.");
+        ValidateProduct(CategoryId, ProductName, Brand, Description, Price, Stock);
         Db.Execute("UPDATE Products SET CategoryId = @cat, ProductName = @name, Brand = @brand, Description = @desc, Price = @price, " +
                    "Stock = @stock, ImageUrl = ISNULL(@img, ImageUrl), IsActive = @active WHERE ProductId = @id",
                    Db.P("@cat", CategoryId), Db.P("@name", ProductName.Trim()), Db.P("@brand", Clean(Brand)),
                    Db.P("@desc", Clean(Description)), Db.P("@price", Price), Db.P("@stock", Stock),
                    Db.P("@img", string.IsNullOrEmpty(ImageUrl) ? null : ImageUrl), Db.P("@active", IsActive), Db.P("@id", ProductId));
+    }
+
+    private static void ValidateProduct(int categoryId, string name, string brand, string description, decimal price, int stock)
+    {
+        string productName = name == null ? string.Empty : name.Trim();
+        if (productName.Length < 2 || productName.Length > 100)
+            throw new ApplicationException("Product names must contain 2 to 100 characters.");
+        if (CategoryRepository.GetName(categoryId).Length == 0)
+            throw new ApplicationException("Choose a valid product category.");
+        if (price < 0.01m || price > 99999m || price != decimal.Round(price, 2))
+            throw new ApplicationException("Enter a price from Rs 0.01 to Rs 99,999 with no more than two decimal places.");
+        if (stock < 0 || stock > 100000)
+            throw new ApplicationException("Stock must be a whole number from 0 to 100,000.");
+        if (brand != null && brand.Trim().Length > 50)
+            throw new ApplicationException("Brand names can contain at most 50 characters.");
+        if (description != null && description.Trim().Length > 1000)
+            throw new ApplicationException("Product descriptions can contain at most 1,000 characters.");
     }
 
     /// <summary>Deletes a product. Products that already appear in orders are hidden instead

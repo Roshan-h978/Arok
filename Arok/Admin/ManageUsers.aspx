@@ -59,6 +59,8 @@
                         <asp:TextBox ID="txtFullName" runat="server" CssClass="input" MaxLength="100" Text='<%# Bind("FullName") %>' />
                         <asp:RequiredFieldValidator ID="rfvFullName" runat="server" ControlToValidate="txtFullName" ValidationGroup="user"
                             ErrorMessage="Name is required." CssClass="validator" Display="Dynamic" />
+                        <asp:RegularExpressionValidator ID="revFullName" runat="server" ControlToValidate="txtFullName" ValidationGroup="user"
+                            ValidationExpression="^[A-Za-z][A-Za-z .'-]{1,99}$" ErrorMessage="Use 2 to 100 letters, spaces, dots, apostrophes or hyphens." CssClass="validator" Display="Dynamic" />
                     </EditItemTemplate>
                 </asp:TemplateField>
                 <asp:TemplateField HeaderText="Phone">

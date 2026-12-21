@@ -23,11 +23,9 @@ public partial class Admin_Dashboard : Page
         litSales.Text = Ui.Money(OrderRepository.TotalSales());
         litOrders.Text = totalOrders.ToString();
         litDelivered.Text = counts[OrderRepository.Delivered].ToString();
-        litPending.Text = counts[OrderRepository.Pending].ToString();
+        litPending.Text = (counts[OrderRepository.Pending] + counts[OrderRepository.Delivery]).ToString();
         litDelivery.Text = counts[OrderRepository.Delivery].ToString();
         litMembers.Text = UserRepository.CountMembers().ToString();
-        litRating.Text = RatingRepository.AverageAll().ToString("0.0", CultureInfo.InvariantCulture);
-
         // Chart data for the canvas (drawn by Scripts/site.js)
         DataTable days = OrderRepository.SalesLast7Days();
         List<string> labels = new List<string>();

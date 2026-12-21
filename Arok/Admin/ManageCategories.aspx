@@ -14,7 +14,7 @@
         <div class="table-wrap">
             <asp:GridView ID="gvCategories" runat="server" DataSourceID="odsCategories" DataKeyNames="CategoryId" AutoGenerateColumns="false"
                 CssClass="table responsive" GridLines="None" AllowSorting="true" OnPreRender="Grid_PreRender"
-                OnRowUpdated="gvCategories_RowUpdated" EmptyDataText="No categories yet.">
+                OnRowUpdating="gvCategories_RowUpdating" OnRowUpdated="gvCategories_RowUpdated" EmptyDataText="No categories yet.">
                 <Columns>
                     <asp:TemplateField HeaderText="Name" SortExpression="CategoryName">
                         <ItemTemplate><strong><%# Ui.Encode(Eval("CategoryName")) %></strong></ItemTemplate>
@@ -22,6 +22,8 @@
                             <asp:TextBox ID="txtEditName" runat="server" CssClass="input" MaxLength="50" Text='<%# Bind("CategoryName") %>' />
                             <asp:RequiredFieldValidator ID="rfvEditName" runat="server" ControlToValidate="txtEditName" ValidationGroup="editcat"
                                 ErrorMessage="Name is required." CssClass="validator" Display="Dynamic" />
+                            <asp:RegularExpressionValidator ID="revEditName" runat="server" ControlToValidate="txtEditName" ValidationGroup="editcat"
+                                ValidationExpression="^[\s\S]{2,50}$" ErrorMessage="Use 2 to 50 characters." CssClass="validator" Display="Dynamic" />
                         </EditItemTemplate>
                     </asp:TemplateField>
                     <asp:TemplateField HeaderText="Description">
@@ -54,7 +56,7 @@
         <aside class="card admin-form">
             <h2>Add category</h2>
             <asp:DetailsView ID="dvNewCategory" runat="server" DataSourceID="odsCategories" DefaultMode="Insert" AutoGenerateRows="false"
-                CssClass="details" GridLines="None" OnItemInserted="dvNewCategory_ItemInserted">
+                CssClass="details" GridLines="None" OnItemInserting="dvNewCategory_ItemInserting" OnItemInserted="dvNewCategory_ItemInserted">
                 <Fields>
                     <asp:TemplateField HeaderText="Name">
                         <InsertItemTemplate>

@@ -1,14 +1,34 @@
 <%@ Page Title="Register" Language="C#" MasterPageFile="~/Site.master" AutoEventWireup="true" CodeFile="Register.aspx.cs" Inherits="RegisterPage" %>
 
 <asp:Content ID="cMain" ContentPlaceHolderID="MainContent" runat="server">
-    <div class="auth">
-        <div class="auth-head">
-            <h1>Create your account</h1>
-            <p class="muted">Members can buy online, track deliveries, keep a wishlist and earn loyalty points.</p>
-        </div>
+    <div class="auth auth-login auth-register-page">
+        <section class="auth-intro" aria-labelledby="registerIntroTitle">
+            <img class="auth-photo" runat="server" src="~/images/hero-poster.jpg" alt="" width="1920" height="1080" />
+            <img runat="server" src="~/images/logo-light.svg" alt="Arok" width="126" height="28" />
+            <div class="auth-intro-copy">
+                <span class="eyebrow">Membership</span>
+                <h1 id="registerIntroTitle">Join Arok.</h1>
+                <p>One account for buying online, tracking deliveries, saving favourites and earning loyalty points.</p>
+            </div>
+            <ul class="auth-benefits">
+                <li><span class="auth-benefit-icon" aria-hidden="true">&#10003;</span> Points on every pair</li>
+                <li><span class="auth-benefit-icon" aria-hidden="true">&#10003;</span> Live delivery tracking</li>
+                <li><span class="auth-benefit-icon" aria-hidden="true">&#10003;</span> A wishlist that follows you</li>
+            </ul>
+            <span class="auth-orbit" aria-hidden="true"></span>
+        </section>
 
-        <div class="card">
-            <asp:Panel ID="pnlForm" runat="server" CssClass="form" DefaultButton="btnRegister">
+        <section class="card auth-login-card" aria-labelledby="registerTitle">
+            <div class="auth-card-head">
+                <span class="auth-card-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><circle cx="10" cy="8" r="4" /><path d="M3 21c0-4 3.5-6 7-6 2 0 3.8.6 5 1.7M19 14v6M16 17h6" /></svg>
+                </span>
+                <span class="eyebrow">New account</span>
+                <h2 id="registerTitle">Create your account</h2>
+                <p class="muted">It takes about a minute.</p>
+            </div>
+
+            <asp:Panel ID="pnlForm" runat="server" CssClass="form auth-login-form" DefaultButton="btnRegister">
                 <asp:ValidationSummary ID="vsRegister" runat="server" CssClass="validation-summary" ValidationGroup="reg"
                     HeaderText="Please fix the following:" DisplayMode="BulletList" />
 
@@ -57,7 +77,13 @@
 
                 <div class="field">
                     <label for="<%= txtPassword.ClientID %>">Password</label>
-                    <asp:TextBox ID="txtPassword" runat="server" TextMode="Password" CssClass="input" MaxLength="50" autocomplete="new-password" />
+                    <div class="password-control">
+                        <asp:TextBox ID="txtPassword" runat="server" TextMode="Password" CssClass="input" MaxLength="50" autocomplete="new-password" />
+                        <button type="button" class="password-toggle" data-password-toggle data-target="<%= txtPassword.ClientID %>" aria-controls="<%= txtPassword.ClientID %>" aria-pressed="false" aria-label="Show password">Show</button>
+                    </div>
+                    <div class="pw-meter" data-pw-meter="<%= txtPassword.ClientID %>" aria-live="polite">
+                        <i></i><i></i><i></i><i></i><span class="pw-label"></span>
+                    </div>
                     <span class="hint">At least 8 characters with a letter and a number.</span>
                     <asp:RequiredFieldValidator ID="rfvPassword" runat="server" ControlToValidate="txtPassword" ValidationGroup="reg"
                         ErrorMessage="Password is required." Text="Password is required." CssClass="validator" Display="Dynamic" />
@@ -68,7 +94,10 @@
 
                 <div class="field">
                     <label for="<%= txtConfirm.ClientID %>">Confirm password</label>
-                    <asp:TextBox ID="txtConfirm" runat="server" TextMode="Password" CssClass="input" MaxLength="50" autocomplete="new-password" />
+                    <div class="password-control">
+                        <asp:TextBox ID="txtConfirm" runat="server" TextMode="Password" CssClass="input" MaxLength="50" autocomplete="new-password" />
+                        <button type="button" class="password-toggle" data-password-toggle data-target="<%= txtConfirm.ClientID %>" aria-controls="<%= txtConfirm.ClientID %>" aria-pressed="false" aria-label="Show confirmation password">Show</button>
+                    </div>
                     <asp:RequiredFieldValidator ID="rfvConfirm" runat="server" ControlToValidate="txtConfirm" ValidationGroup="reg"
                         ErrorMessage="Please confirm your password." Text="Please confirm your password." CssClass="validator" Display="Dynamic" />
                     <asp:CompareValidator ID="cmpPassword" runat="server" ControlToValidate="txtConfirm" ControlToCompare="txtPassword" ValidationGroup="reg"
@@ -82,10 +111,10 @@
                         Text="Please accept the terms." CssClass="validator" Display="Dynamic" />
                 </div>
 
-                <asp:Button ID="btnRegister" runat="server" Text="Create account" CssClass="btn btn-accent btn-block" OnClick="btnRegister_Click" ValidationGroup="reg" />
+                <asp:Button ID="btnRegister" runat="server" Text="Create account" CssClass="btn btn-dark btn-block auth-submit" OnClick="btnRegister_Click" ValidationGroup="reg" />
             </asp:Panel>
-            <p style="text-align:center;margin:16px 0 0">Already a member? <a runat="server" href="~/Login.aspx">Log in</a></p>
-        </div>
+            <p class="auth-register">Already a member? <a runat="server" href="~/Login.aspx">Log in</a></p>
+        </section>
     </div>
 </asp:Content>
 

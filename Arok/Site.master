@@ -4,14 +4,14 @@
 <head runat="server">
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#f4f1ec" />
+    <meta name="theme-color" content="#f3efe8" />
     <meta name="description" content="Arok Shoe Store - shop sneakers, sports shoes, formal shoes, boots, kids shoes and sandals online." />
     <title>Arok Shoe Store</title>
     <link rel="icon" type="image/svg+xml" href="~/images/favicon.svg" runat="server" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Instrument+Serif:ital@1&amp;display=swap" />
-    <link rel="stylesheet" href="~/Content/site.css?v=5" runat="server" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;display=swap" />
+    <link rel="stylesheet" href="~/Content/site.css?v=31" runat="server" />
     <asp:ContentPlaceHolder ID="HeadContent" runat="server" />
 </head>
 <body>
@@ -27,7 +27,8 @@
                 </button>
 
                 <a runat="server" href="~/Default.aspx" class="brand" title="Arok home">
-                    <img runat="server" src="~/images/logo.svg" alt="Arok" width="96" height="28" />
+                    <img runat="server" class="brand-dark" src="~/images/logo.svg" alt="Arok" width="96" height="28" />
+                    <img runat="server" class="brand-light" src="~/images/logo-light.svg" alt="" width="96" height="28" />
                 </a>
 
                 <nav class="top-nav" aria-label="Main">
@@ -161,7 +162,8 @@
                     <a runat="server" href="~/Register.aspx">Create account</a>
                 </nav>
             </div>
-            <p class="copyright">&copy; <%= DateTime.Now.Year %> Arok Shoe Store. All rights reserved.</p>
+            <span class="footer-word" aria-hidden="true">Arok<em>.</em></span>
+            <p class="copyright"><span>&copy; <%= DateTime.Now.Year %> Arok Shoe Store. All rights reserved.</span><span>Kuala Lumpur, Malaysia</span></p>
         </footer>
 
         <!-- ===== Bottom tab bar (phones) ===== -->
@@ -186,7 +188,7 @@
     </form>
 
     <audio id="cartSound" preload="none" src="<%= ResolveUrl("~/media/add-to-cart.wav") %>"></audio>
-    <script src="<%= ResolveUrl("~/Scripts/site.js?v=3") %>"></script>
+    <script src="<%= ResolveUrl("~/Scripts/site.js?v=21") %>"></script>
     <asp:ContentPlaceHolder ID="ScriptContent" runat="server" />
 </body>
 </html>

@@ -13,7 +13,7 @@
             <!-- Image gallery (main image + thumbnails, switched by JavaScript) -->
             <div class="pd-gallery">
                 <div class="gallery-main">
-                    <asp:Image ID="galleryMain" runat="server" ClientIDMode="Static" Width="600" Height="600" />
+                    <asp:Image ID="galleryMain" runat="server" ClientIDMode="Static" />
                 </div>
                 <div class="thumbs">
                     <asp:Repeater ID="rptThumbs" runat="server" EnableViewState="false">

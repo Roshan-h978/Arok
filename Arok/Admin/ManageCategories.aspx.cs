@@ -5,6 +5,18 @@ using System.Web.UI.WebControls;
 /// <summary>Manage Categories (CRUD) using ObjectDataSource + GridView (edit/delete) + DetailsView (insert).</summary>
 public partial class Admin_ManageCategories : Page
 {
+    protected void dvNewCategory_ItemInserting(object sender, DetailsViewInsertEventArgs e)
+    {
+        Page.Validate("newcat");
+        if (!Page.IsValid) e.Cancel = true;
+    }
+
+    protected void gvCategories_RowUpdating(object sender, GridViewUpdateEventArgs e)
+    {
+        Page.Validate("editcat");
+        if (!Page.IsValid) e.Cancel = true;
+    }
+
     protected void dvNewCategory_ItemInserted(object sender, DetailsViewInsertedEventArgs e)
     {
         if (e.Exception != null)
